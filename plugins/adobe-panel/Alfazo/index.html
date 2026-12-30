@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Alfazo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0f0c;color:#eef5ef;font:13px/1.45 -apple-system,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:7px;padding:12px;font-weight:800;font-size:15px;background:linear-gradient(180deg,#143a26,#0a0f0c)}header small{color:#a3b3a8;font-size:11px;font-weight:600}header i{color:#8fe36b;font-style:normal}#dot{width:8px;height:8px;border-radius:50%;background:#ffb357;margin-left:auto}#dot.on{background:#8fe36b}
+.tabs{display:flex;gap:3px;margin:0 12px;padding:3px;background:#17201a;border:1px solid #26332b;border-radius:11px}.tabs a{flex:1;text-align:center;padding:7px 4px;border-radius:8px;cursor:pointer;color:#a3b3a8;font-weight:600}.tabs a.on{background:#8fe36b;color:#08130b}
+.stack,main{padding:12px;display:flex;flex-direction:column;gap:12px}label{display:block;color:#a3b3a8;font-size:12px;font-weight:600;margin-bottom:4px}
+select,input{width:100%;background:#17201a;border:1px solid #2b3a31;color:#eef5ef;border-radius:9px;padding:7px 9px;font:inherit}select:focus,input:focus,button:focus,a:focus{outline:2px solid #8fe36b;outline-offset:1px}
+.stack{padding:0}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.lay{border:1px solid #26332b;border-radius:11px;background:#111914;padding:2px 10px}.chk{display:flex;align-items:center;gap:8px;color:#eef5ef;font-size:13px;font-weight:500;margin:0;cursor:pointer}.lay .chk{padding:8px 0;border-bottom:1px solid #1f2a23}.lay .chk:last-child{border:0}.chk input{order:2;margin-left:auto}.chk small{display:block;color:#a3b3a8}
+input[type=checkbox]{-webkit-appearance:none;position:relative;flex:none;width:34px;height:20px;padding:0;border-radius:10px;background:#2b3a31;border:0;cursor:pointer}input[type=checkbox]:before{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}input[type=checkbox]:checked{background:#8fe36b}input[type=checkbox]:checked:before{transform:translateX(14px);background:#08130b}
+button{background:#17201a;color:#eef5ef;border:1px solid #2b3a31;border-radius:999px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#1f2c24}button.pri{background:linear-gradient(90deg,#b4f06f,#5fdc8c);color:#08130b;border:0}button:disabled{opacity:.45;cursor:default}
+.src{background:#111914;border:1px solid #26332b;border-radius:11px;padding:9px;word-break:break-all;min-height:20px}.bar{height:5px;background:#26332b;border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#8fe36b;width:0}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;max-height:280px;overflow-y:auto}.tpl div{cursor:pointer;border:2px solid transparent;border-radius:9px;overflow:hidden;font-size:10px;text-align:center;color:#a3b3a8}.tpl div.on{border-color:#8fe36b;color:#eef5ef}.tpl img{width:100%;aspect-ratio:2;display:block}
+.upd{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#17201a;border-top:1px solid #8fe36b}.upd span{flex:1}.upd.hide{display:none}body.hasupd main{padding-bottom:62px}
+.msg{color:#a3b3a8}.err{color:#ff8f8f}.hide{display:none}.ask{border:1px solid #8fe36b66;border-radius:11px;padding:10px;background:#12291d}.ask .row{margin-top:8px}
+#plist{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto}#plist a{display:block;padding:9px;border:1px solid #26332b;border-radius:11px;background:#111914;cursor:pointer}#plist a.on{border-color:#8fe36b;background:#12291d}#plist b{display:block;word-break:break-word}#plist span{color:#a3b3a8;font-size:12px}
+</style></head>
+<body>
+<header><i>◆</i> Alfazo<small id="vnum"></small><span id="dot" title="Connection"></span></header>
+<div class="tabs"><a data-m="captions" class="on">Captions</a><a data-m="projects">My projects</a><a data-m="clips">Clips</a></div>
+<main>
+  <div id="conn" class="msg">Connecting to Alfazo on this Mac…</div>
+  <div id="make">
+   <div class="stack">
+    <div><label>Clip from your timeline</label><div class="src" id="src">Nothing selected</div>
+      <div class="row" style="margin-top:8px;align-items:center"><button id="pick">Use selected clip</button><label class="chk"><input type="checkbox" id="userange" checked> Only the used part</label></div></div>
+    <div class="row"><div><label for="language">Spoken language</label><select id="language"></select></div><div><label for="script">Write captions in</label><select id="script"><option value="native">Its own letters</option><option value="roman">English letters (Hinglish)</option><option value="en">English (translated)</option></select></div></div>
+    <div class="row"><div><label for="backend">Speech model</label><select id="backend"><option value="auto">Best for the language</option></select></div><div><label for="aspect">Shape</label><select id="aspect"></select></div></div>
+    <div><label for="tplq">Caption style</label><input id="tplq" placeholder="Search styles" style="margin-bottom:6px"><div class="tpl" id="tpl"></div></div>
+    <div id="clipopts" class="hide"><div><label for="clips">Clips</label><input id="clips" type="number" value="5" min="1" max="20"></div><div><label for="hooks">Hooks</label><select id="hooks"><option>A</option><option>AB</option><option selected>ABC</option></select></div></div>
+    <div id="capopts"><label>What to make</label><div class="lay"><label class="chk"><input type="checkbox" id="alpha" checked><span>Transparent captions<small>Go on the track above your clip</small></span></label>
+      <label class="chk"><input type="checkbox" id="burn"><span>Video with captions</span></label><label class="chk"><input type="checkbox" id="subs"><span>Subtitles (SRT)</span></label></div></div>
+    <div class="lay"><label class="chk"><input type="checkbox" id="cut"> Remove silences and fillers</label><label class="chk"><input type="checkbox" id="clean"> Clean up the sound</label></div>
+    <div id="same" class="ask hide"><b>You already have this video in Alfazo</b><div class="msg" id="samename"></div><div class="row"><button class="pri" id="sameopen">Use my project</button><button id="samenew">Start new</button></div></div>
+    <button class="pri" id="go">Make captions</button>
+   </div>
+  </div>
+  <div id="mine" class="hide"><div id="plist"></div>
+    <div class="row" style="margin-top:10px"><button id="pedit" disabled>Edit in Alfazo</button><button class="pri" id="pimp" disabled>Import captions</button></div>
+    <p class="msg">Edit and save in Alfazo, then import here. To put the captions exactly over a clip, select that clip in the timeline first.</p></div>
+  <div id="prog" class="hide"><div class="msg" id="stage"></div><div class="bar"><i id="pbar"></i></div></div>
+  <div id="done" class="hide"><div class="msg" id="donemsg"></div>
+    <label class="chk" id="mkrow" style="margin:8px 0"><input type="checkbox" id="mkseq" checked> Make a sequence for each clip</label>
+    <label class="chk" id="srtrow" style="margin:8px 0"><input type="checkbox" id="srt" checked> Import SRT captions too</label>
+    <div class="row"><button id="openweb">Edit in Alfazo</button><button class="pri" id="imp">Import</button></div></div>
+  <div id="out" class="msg"></div>
+</main>
+<div class="upd hide" id="upd"><span id="updmsg"></span><button class="pri" id="updgo">Update</button></div>
+<script src="key.js"></script>
+<script src="panel.js"></script>
+</body></html>

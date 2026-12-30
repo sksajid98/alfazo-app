@@ -1,0 +1,21 @@
+{
+ "name": "fat-white",
+ "desc": "Extra-wide white capitals, solid black edge",
+ "font": "Rubik Mono One",
+ "font_size": 0.066,
+ "case": "upper",
+ "auto_emph": "off",
+ "outline_px": 7,
+ "anim_in": "pop",
+ "max_words": 3,
+ "max_chars": 18,
+ "y": 0.7,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Bold"
+}

@@ -1,0 +1,42 @@
+{
+ "name": "podcast-stage",
+ "desc": "Black page, tall capital title with a green last word, wide video, bold captions on the video",
+ "font": "Montserrat",
+ "font_size": 0.05,
+ "max_words": 4,
+ "active_style": "none",
+ "anim_in": "fade",
+ "anim_dur": 0.12,
+ "max_chars": 22,
+ "y": 0.655,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": {
+  "bg": "#000000",
+  "fg": "#FFFFFF",
+  "h": 0,
+  "y": 0.275,
+  "size": 0.066,
+  "font": "Anton",
+  "upper": true,
+  "accent": "#38C41F",
+  "accent_on": "last",
+  "w": 0.92
+ },
+ "fallback_font": "Inter Bold",
+ "cat": "Card",
+ "uppercase": true,
+ "primary": "#FFFFFF",
+ "outline": "#000000",
+ "outline_px": 4,
+ "card": {
+  "bg": "#000000",
+  "w": 1.0,
+  "h": 0.42,
+  "y": 0.29,
+  "radius": 0
+ }
+}

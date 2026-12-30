@@ -1,0 +1,31 @@
+{
+ "name": "film-frame",
+ "desc": "Deep black bars, film grade, small wide lower-case captions near the bottom of the picture",
+ "font": "Unbounded Bold",
+ "font_size": 0.034,
+ "max_words": 5,
+ "active_style": "none",
+ "anim_in": "fade",
+ "anim_dur": 0.12,
+ "max_chars": 26,
+ "y": 0.69,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": "cinema",
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Card",
+ "uppercase": false,
+ "primary": "#FFFFFF",
+ "shadow_y": 2,
+ "shadow_blur": 8,
+ "card": {
+  "bg": "#000000",
+  "w": 1.0,
+  "h": 0.56,
+  "y": 0.22,
+  "radius": 0
+ }
+}

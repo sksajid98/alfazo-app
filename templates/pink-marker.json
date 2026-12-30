@@ -1,0 +1,22 @@
+{
+ "name": "pink-marker",
+ "desc": "White text on hot-pink marker bars",
+ "font": "Inter Tight ExtraBold",
+ "font_size": 0.07,
+ "auto_emph": "off",
+ "line_bg": "#F7158F:100",
+ "bg_radius": 0.04,
+ "anim_in": "slide-right",
+ "max_words": 5,
+ "max_chars": 24,
+ "line_spacing": 1.35,
+ "y": 0.7,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Highlight"
+}

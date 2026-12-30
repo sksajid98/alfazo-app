@@ -1,0 +1,23 @@
+{
+ "name": "black-label",
+ "desc": "Small white text on black labels, left aligned",
+ "font": "Inter SemiBold",
+ "font_size": 0.052,
+ "align": "left",
+ "auto_emph": "off",
+ "line_bg": "#000000:100",
+ "bg_radius": 0.06,
+ "line_spacing": 1.45,
+ "anim_in": "slide-right",
+ "max_words": 7,
+ "max_chars": 40,
+ "y": 0.78,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Simple"
+}

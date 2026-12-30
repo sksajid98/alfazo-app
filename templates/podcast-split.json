@@ -1,0 +1,30 @@
+{
+ "name": "podcast-split",
+ "desc": "Two-speaker split screen when 2 faces are found, title header, centred bold captions",
+ "font": "Montserrat",
+ "fallback_font": "DejaVu Sans",
+ "font_size": 0.08,
+ "uppercase": true,
+ "primary": "#FFFFFF",
+ "active": "#FFD400",
+ "accent": "#FFD400",
+ "outline": "#000000",
+ "outline_px": 5,
+ "shadow_px": 2,
+ "max_words": 3,
+ "max_chars": 20,
+ "y": 0.5,
+ "anim": "pop",
+ "active_style": "color",
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "split",
+ "music_db": -18,
+ "grade": null,
+ "header": {
+  "bg": "#000000",
+  "fg": "#FFFFFF",
+  "h": 0.09
+ },
+ "cat": "Bold"
+}

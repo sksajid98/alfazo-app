@@ -1,0 +1,23 @@
+{
+ "name": "amber-word",
+ "desc": "Sentence case, spoken word turns amber",
+ "font": "Montserrat Bold",
+ "font_size": 0.07,
+ "auto_emph": "off",
+ "active_style": "color",
+ "active": "#FFAA1D",
+ "shadow_y": 2,
+ "shadow_blur": 7,
+ "anim_in": "fade",
+ "max_words": 5,
+ "max_chars": 26,
+ "y": 0.7,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Simple"
+}

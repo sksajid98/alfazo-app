@@ -1,0 +1,40 @@
+{
+ "name": "card-night",
+ "desc": "Black page, two-line title with a coloured first line, rounded video card, caption in a white pill below",
+ "font": "Inter Tight Bold",
+ "font_size": 0.05,
+ "max_words": 3,
+ "active_style": "none",
+ "anim_in": "fade",
+ "anim_dur": 0.12,
+ "max_chars": 22,
+ "y": 0.735,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": {
+  "bg": "#000000",
+  "fg": "#FFFFFF",
+  "h": 0,
+  "y": 0.245,
+  "size": 0.062,
+  "font": "Inter Tight ExtraBold",
+  "accent": "#F59A23",
+  "accent_on": "line1",
+  "w": 0.9
+ },
+ "fallback_font": "Inter Bold",
+ "cat": "Card",
+ "primary": "#111111",
+ "card": {
+  "bg": "#000000",
+  "w": 0.92,
+  "h": 0.42,
+  "y": 0.27,
+  "radius": 0.04
+ },
+ "line_bg": "#FFFFFF",
+ "accent": "#C2410C"
+}

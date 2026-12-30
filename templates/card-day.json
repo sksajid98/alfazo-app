@@ -1,0 +1,38 @@
+{
+ "name": "card-day",
+ "desc": "White page, left-aligned title, rounded video card, caption in a black pill below",
+ "font": "Inter Tight Bold",
+ "font_size": 0.05,
+ "max_words": 3,
+ "active_style": "none",
+ "anim_in": "fade",
+ "anim_dur": 0.12,
+ "max_chars": 22,
+ "y": 0.735,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": {
+  "bg": "#FFFFFF",
+  "fg": "#111111",
+  "h": 0,
+  "y": 0.25,
+  "size": 0.05,
+  "font": "Inter Tight Bold",
+  "align": "left",
+  "w": 0.9
+ },
+ "fallback_font": "Inter Bold",
+ "cat": "Card",
+ "primary": "#FFFFFF",
+ "card": {
+  "bg": "#FFFFFF",
+  "w": 0.92,
+  "h": 0.42,
+  "y": 0.27,
+  "radius": 0.04
+ },
+ "line_bg": "#111111"
+}

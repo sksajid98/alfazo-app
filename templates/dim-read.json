@@ -1,0 +1,23 @@
+{
+ "name": "dim-read",
+ "desc": "Whole line is visible, words brighten as they are spoken",
+ "font": "Inter Bold",
+ "font_size": 0.072,
+ "auto_emph": "off",
+ "future": "dim",
+ "dim": 0.32,
+ "shadow_y": 2,
+ "shadow_blur": 8,
+ "anim_in": "fade",
+ "max_words": 5,
+ "max_chars": 26,
+ "y": 0.7,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Simple"
+}

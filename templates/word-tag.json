@@ -1,0 +1,22 @@
+{
+ "name": "word-tag",
+ "desc": "Sentence case, spoken word in a teal tag",
+ "font": "Inter Tight ExtraBold",
+ "font_size": 0.078,
+ "max_words": 4,
+ "active_style": "box",
+ "box_color": "#2FAE86",
+ "box_radius": 0.14,
+ "anim_in": "fade",
+ "anim_dur": 0.12,
+ "max_chars": 22,
+ "y": 0.7,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Highlight"
+}

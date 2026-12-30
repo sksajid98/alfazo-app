@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfazo</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class=skip href="#main">Skip to the page</a>
+<aside id="side">
+  <div class="brand"><span class="mark">◆</span> Alfazo</div>
+  <nav aria-label="Pages">
+    <a data-view="new" data-ico=scissors class="on">Clipper</a>
+    <a data-view="captioner" data-ico=captions>Captioner</a>
+    <a data-view="projects" data-ico=folder>Projects</a>
+    <a data-view="templates" data-ico=type>Caption styles</a>
+    <a data-view="brand" data-ico=palette>Brand kit</a>
+    <a data-view="library" data-ico=music>B-roll &amp; music</a>
+  </nav>
+  <div id="queue"></div>
+  <a id="ver"></a>
+</aside>
+<main id="main" tabindex="-1"></main>
+<div id="modal" class="hidden" role=dialog aria-modal=true aria-label="Clip editor"></div>
+<div id="toast" role=status aria-live=polite></div>
+<script src="/static/ui.js"></script>
+<script src="/static/captions.js"></script>
+<script src="/static/timeline.js"></script>
+<script src="/static/textpanel.js"></script>
+<script src="/static/update.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

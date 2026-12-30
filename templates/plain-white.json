@@ -1,0 +1,21 @@
+{
+ "name": "plain-white",
+ "desc": "Simple white subtitle with a soft shadow",
+ "font": "Inter SemiBold",
+ "font_size": 0.062,
+ "auto_emph": "off",
+ "shadow_y": 2,
+ "shadow_blur": 6,
+ "shadow_alpha": 0.8,
+ "max_words": 6,
+ "max_chars": 32,
+ "y": 0.8,
+ "punch_zoom": false,
+ "broll_style": "full",
+ "layout": "auto",
+ "music_db": -18,
+ "grade": null,
+ "header": null,
+ "fallback_font": "Inter Bold",
+ "cat": "Simple"
+}
