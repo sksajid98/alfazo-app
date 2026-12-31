@@ -1,8 +1,10 @@
 #!/bin/bash
 # Alfazo installer. Safe to run again: every step that is already done is skipped.
 # Without any "Apple could not verify" message, in Terminal:
-#   /bin/bash -c "$(curl -fsSL https://github.com/sksajid98/alfazo-app/releases/download/installer-1/install.sh)"
+#   curl -fsSL https://github.com/sksajid98/alfazo-app/releases/download/installer-1/install.sh | bash
 main() {
+# Started through "curl ... | bash": questions (the password) must come from the keyboard, not from the download.
+[ -t 0 ] || { { : </dev/tty; } 2>/dev/null && exec </dev/tty; }
 REPO="${ALFAZO_REPO:-sksajid98/alfazo-app}"
 OWNER="${REPO%%/*}"
 BRANCH="${ALFAZO_BRANCH:-release}"
@@ -71,4 +73,4 @@ if [ -z "$ALFAZO_NO_OPEN" ]; then
   open "$APPS/Alfazo.app"
 fi
 }
-main
+main; exit

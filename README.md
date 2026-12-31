@@ -24,7 +24,7 @@ To stop it, press Control-C in Terminal. To remove it, delete the folder **Alfaz
 1. Open the **Terminal** app on your Mac (press Command-Space, type Terminal, press Return).
 2. Paste this line and press Return:
 
-    /bin/bash -c "$(curl -fsSL https://github.com/sksajid98/alfazo-app/releases/download/installer-1/install.sh)"
+    curl -fsSL https://github.com/sksajid98/alfazo-app/releases/download/installer-1/install.sh | bash
 
 3. It may ask for the password of your Mac (nothing appears while you type; that is normal).
 4. Keep the Mac plugged in and the lid open. Alfazo opens in the browser when it is ready, and is in your **Applications** folder.
