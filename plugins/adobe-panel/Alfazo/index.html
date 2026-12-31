@@ -22,8 +22,9 @@ button{background:#17201a;color:#eef5ef;border:1px solid #2b3a31;border-radius:9
   <div id="conn" class="msg">Connecting to Alfazo on this Mac…</div>
   <div id="make">
    <div class="stack">
-    <div><label>Clip from your timeline</label><div class="src" id="src">Nothing selected</div>
-      <div class="row" style="margin-top:8px;align-items:center"><button id="pick">Use selected clip</button><label class="chk"><input type="checkbox" id="userange" checked> Only the used part</label></div></div>
+    <div><label>Clip or whole timeline</label><div class="src" id="src">Nothing selected</div>
+      <div class="row" style="margin-top:8px;align-items:center"><button id="pick">Use selected clip</button><button id="pickseq">Use whole sequence</button></div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="userange" checked> <span id="usedtext">Only the used part</span></label></div>
     <div class="row"><div><label for="language">Spoken language</label><select id="language"></select></div><div><label for="script">Write captions in</label><select id="script"><option value="native">Its own letters</option><option value="roman">English letters (Hinglish)</option><option value="en">English (translated)</option></select></div></div>
     <div class="row"><div><label for="backend">Speech model</label><select id="backend"><option value="auto">Best for the language</option></select></div><div><label for="aspect">Shape</label><select id="aspect"></select></div></div>
     <div><label for="tplq">Caption style</label><input id="tplq" placeholder="Search styles" style="margin-bottom:6px"><div class="tpl" id="tpl"></div></div>

@@ -1,0 +1,28 @@
+#!/bin/bash
+# Alfazo.app: installs Alfazo on first use, then starts it and opens it in the browser.
+# In Applications it uses ~/Alfazo. Inside an Alfazo folder it uses that folder.
+HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
+APP_DIR="${ALFAZO_DIR:-$HOME/Alfazo}"
+[ -f "$HERE/server.py" ] && APP_DIR="$HERE"
+LOG="$HOME/Library/Logs/Alfazo.log"
+URL="http://127.0.0.1:8765"
+running() { curl -s -m 2 -o /dev/null "$URL/api/update"; }
+say_problem() { osascript -e "display alert \"Alfazo did not start\" message \"$1\"" >/dev/null 2>&1; }
+
+if running; then open "$URL"; exit 0; fi
+if [ ! -f "$APP_DIR/.venv/ready" ]; then
+  # First use: the installer runs in Terminal, where you can see it work and answer its questions.
+  mkdir -p "$HOME/Library/Caches/Alfazo"
+  RUN="$HOME/Library/Caches/Alfazo/Install Alfazo.command"
+  cat "$(dirname "$0")/../Resources/install.sh" > "$RUN" && chmod +x "$RUN" && open -a Terminal "$RUN"
+  exit 0
+fi
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+cd "$APP_DIR" || exit 1
+nohup ./start.sh --no-browser >"$LOG" 2>&1 &
+for i in $(seq 1 360); do                      # an update may be installed first
+  running && { open "$URL"; exit 0; }
+  kill -0 $! 2>/dev/null || break
+  sleep 0.5
+done
+say_problem "Details are in the file Alfazo.log in your Library/Logs folder. Send it to the person who looks after Alfazo."

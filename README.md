@@ -9,17 +9,31 @@ Nothing about you, your Mac or your videos is sent to anyone.
 - An administrator account on that Mac
 - 30 GB of free space and a good internet connection
 
+## Try it first, without installing
+
+Open the **Terminal** app on your Mac, paste this line and press Return:
+
+    curl -fsSL https://github.com/sksajid98/alfazo-app/releases/download/installer-1/try.sh | bash
+
+Alfazo opens in your browser and runs only on your Mac. No password is needed. The first time takes several minutes and needs
+15 GB of free space; the first captions also download the speech model (3 GB). To open it again, paste the same line.
+To stop it, press Control-C in Terminal. To remove it, delete the folder **AlfazoTry** in your home folder.
+
 ## Install (once, 30 to 60 minutes, mostly downloads)
 
-1. Open https://github.com/sksajid98/alfazo-app/releases/latest and download **Alfazo.zip**.
-2. Double-click the zip if it did not open by itself, open the folder **Alfazo Install Kit**, then drag **Alfazo** into
-   your **Applications** folder.
-3. Open Alfazo from Applications. The first time, macOS says it cannot check the app. Click **Done**, then open
-   **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to Alfazo. This is needed only once.
-4. A Terminal window opens and does the rest. It asks for the password of your Mac (nothing appears while you type; that is normal).
-5. Keep the Mac plugged in and the lid open. Alfazo opens in the browser when it is ready.
+1. Open the **Terminal** app on your Mac (press Command-Space, type Terminal, press Return).
+2. Paste this line and press Return:
 
-If it stops half way, open Alfazo again. It continues where it stopped.
+    /bin/bash -c "$(curl -fsSL https://github.com/sksajid98/alfazo-app/releases/download/installer-1/install.sh)"
+
+3. It may ask for the password of your Mac (nothing appears while you type; that is normal).
+4. Keep the Mac plugged in and the lid open. Alfazo opens in the browser when it is ready, and is in your **Applications** folder.
+
+If it stops half way, paste the same line again. It continues where it stopped.
+
+**"Alfazo" Not Opened, Apple could not verify…** This message only comes with the app from **Alfazo.zip**, because the browser marks
+it as downloaded. Click **Done** (not Move to Bin) and use the line above instead. Or open **System Settings > Privacy & Security**,
+scroll down, and click **Open Anyway** next to Alfazo.
 
 ## Premiere Pro and After Effects plugin
 
@@ -34,6 +48,9 @@ The plugin has three tabs:
 
 - **Captions:** select a clip in the timeline, click **Use selected clip**, choose the language and style, switch on what you
   need, then **Make captions**. When it is ready, click **Import**: the captions land on the track above your clip.
+- **Whole sequence or composition:** open it, then click **Use whole sequence** (After Effects: **Use whole comp**).
+  Alfazo first makes a video of it, and the program does not react until that is done. The captions go on top, in that same sequence.
+  Set In and Out points (After Effects: the work area) to caption only that part.
 - **My projects:** captions you edited in Alfazo. Select the clip in the timeline, choose the project, click **Import captions**.
 - **Clips:** makes short clips from a long video.
 
@@ -107,10 +124,17 @@ put back.
 
 Your number is at the bottom left in Alfazo and next to the name in the panel.
 
+## Safety
+
+- Alfazo answers only the Mac it runs on. Nobody on your network or the internet can open it, and other websites are refused.
+- Every version is signed by its owner. A version that somebody else made or changed is refused, also if it is on GitHub.
+- Program files that were changed or damaged on your Mac are put back from the signed version when Alfazo starts.
+
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
+| "Not installed from GitHub" or "no link to GitHub" on the Updates page | Paste the line you started with (try or install) in Terminal once. After that, updates arrive by themselves |
 | "GitHub refused access" on the Updates page | You have an older, private copy. Tell the person who looks after Alfazo |
 | "not signed by" the owner | The version was refused for your safety. Tell the person who looks after Alfazo |
 | Alfazo did not start | Send the file Alfazo.log from the folder Library/Logs |
