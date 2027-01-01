@@ -9,6 +9,13 @@ URL="http://127.0.0.1:8765"
 running() { curl -s -m 2 -o /dev/null "$URL/api/update"; }
 say_problem() { osascript -e "display alert \"Alfazo did not start\" message \"$1\"" >/dev/null 2>&1; }
 
+# The "try it" copy may still run from before the installation. It would answer in place of this one: stop it when it is idle.
+for P in $(lsof -tnP -a -u "$(id -u)" -iTCP:8765 -sTCP:LISTEN 2>/dev/null); do
+  case "$(lsof -a -p "$P" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')" in
+    "$APP_DIR") ;;
+    */AlfazoTry/app) curl -s -m 5 "$URL/api/jobs" | grep -qE '"status": "(queued|running)"' || { kill "$P"; sleep 2; } ;;
+  esac
+done
 if running; then open "$URL"; exit 0; fi
 if [ ! -f "$APP_DIR/.venv/ready" ]; then
   # First use: the installer runs in Terminal, where you can see it work and answer its questions.

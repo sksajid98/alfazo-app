@@ -138,4 +138,5 @@ Your number is at the bottom left in Alfazo and next to the name in the panel.
 | "GitHub refused access" on the Updates page | You have an older, private copy. Tell the person who looks after Alfazo |
 | "not signed by" the owner | The version was refused for your safety. Tell the person who looks after Alfazo |
 | Alfazo did not start | Send the file Alfazo.log from the folder Library/Logs |
+| "An older Alfazo is still running" or "not found: /api/sequence" in the panel | Close every Terminal window that runs Alfazo, or restart the Mac. Then open Alfazo again |
 | The panel is not in the Extensions menu | In Alfazo: **Updates** > **Install the panel**. Then quit the program completely and open it again |
